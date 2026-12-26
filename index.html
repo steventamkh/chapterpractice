@@ -104,7 +104,7 @@ function chName(k){const[b,c]=k.split(":");if(c[0]==="R")return L2(`Revision ${c
 const chLong=k=>{const[b,c]=k.split(":");return c[0]==="R"?L2(`Book ${b} · `,`第 ${b} 冊 · `)+chName(k):L2(`Book ${b} Ch ${c} · `,`第 ${b} 冊第 ${c} 課 · `)+chName(k)};
 const lvl=q=>q.l==="F"?L2("Foundation","基礎"):L2("Advanced","進階");
 const qName=q=>q.r?L2(`Book ${q.b} Revision ${q.r}`,`第 ${q.b} 冊複習 ${q.r}`)+` · ${lvl(q)} Q${q.n}`:L2(`Book ${q.b} Ch ${q.c}`,`第 ${q.b} 冊第 ${q.c} 課`)+` · ${lvl(q)} ${qNo(q)}`;
-const qNo=q=>(q.w?"2026-":"")+"Q"+q.n;
+const qNo=q=>(q.w?"2026-":q.v?L2("Rev ","複習 ")+q.v+"-":"")+"Q"+q.n;
 const pct=(a,b)=>b?Math.round(100*a/b):0;
 const mcol=p=>p>=75?"var(--good)":p>=50?"#c98a00":"var(--bad)";
 const fmtT=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;

@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Physics Chapter MC Practice</title>
+<meta name="claude:search" content="A bilingual physics multiple-choice practice site. Students choose a book and chapters, or do homework set by the teacher with a due date; teachers set assignments, track who has finished and review the most-missed questions.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%236b3fa0'/%3E%3Ctext x='32' y='43' font-size='30' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'%3ECh%3C/text%3E%3C/svg%3E">
+<style>
+  :root{color-scheme:light;--bg:#f6f5f8;--panel:#fff;--ink:#221d2b;--muted:#665f70;--line:#dfdbe5;--accent:#6b3fa0;--accent-soft:#f0e9f8;
+    --good:#1a7f37;--good-soft:#dafbe1;--bad:#c5222d;--bad-soft:#ffebe9;--warn:#8a5a00;--warn-soft:#fff4d6;--chip:#f0eef3;--shadow:0 1px 2px rgba(30,16,40,.05),0 6px 18px rgba(30,16,40,.06)}
+  *{box-sizing:border-box;min-width:0}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI","Microsoft JhengHei","PingFang TC",sans-serif;line-height:1.5}
+  .wrap{max-width:920px;margin:0 auto;padding:22px 14px 60px}.wrap.wide{max-width:1120px}
+  header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  h1{font-size:clamp(1.35rem,4vw,1.8rem);margin:0;letter-spacing:-.01em}
+  .sub{color:var(--muted);margin:2px 0 0;font-size:.95rem}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow);margin-top:18px}
+  .card h2{font-size:1.05rem;margin:0 0 10px}.lab{font-size:.88rem;font-weight:650;color:var(--muted);margin:0 0 8px}
+  .row{margin-bottom:18px}.flex{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.sp{justify-content:space-between}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:7px 14px;font:inherit;font-size:.95rem;cursor:pointer}
+  .chip[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+  .hint{color:var(--muted);font-size:.86rem;margin:6px 0 0}
+  .btn{font:inherit;border:1px solid var(--accent);border-radius:12px;padding:10px 18px;background:var(--accent);color:#fff;font-weight:600;cursor:pointer}
+  .btn:disabled{opacity:.45;cursor:not-allowed}.btn.ghost{background:var(--panel);color:var(--accent);border-color:var(--line)}.btn.small{padding:6px 12px;font-size:.9rem;border-radius:10px}.btn.red{color:var(--bad)}
+  :focus-visible{outline:3px solid #b794e0;outline-offset:2px}
+  .langsw{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}.langsw button{font:inherit;border:0;background:var(--panel);padding:6px 12px;cursor:pointer;color:var(--muted)}.langsw .on{background:var(--accent);color:#fff}
+  .acct{display:flex;align-items:center;gap:8px;font-size:.85rem;color:var(--muted);flex-wrap:wrap}.acct b{color:var(--ink)}.pill{background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:3px 10px;white-space:nowrap}
+  .tag{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:6px;padding:1px 8px;font-size:.8rem;font-weight:600;margin-right:6px}
+  .tag.w{background:var(--warn-soft);color:var(--warn)}.tag.g{background:var(--good-soft);color:var(--good)}.tag.b{background:var(--bad-soft);color:var(--bad)}.tag.n{background:var(--chip);color:var(--muted)}
+  .chl{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:8px}
+  .ch{display:flex;gap:10px;align-items:flex-start;text-align:left;font:inherit;border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:10px 12px;cursor:pointer;color:var(--ink)}
+  .ch[aria-pressed=true]{border-color:var(--accent);background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent)}
+  .ch .no{font-weight:700;color:var(--accent);min-width:2.1em}.ch small{display:block;color:var(--muted)}.ch .tx{flex:1}
+  .mb{height:6px;border-radius:9px;background:#e4e0ea;overflow:hidden;margin-top:6px}.mb i{display:block;height:100%}
+  .todo{display:grid;grid-template-columns:1fr auto;gap:4px 14px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:10px}.todo b{font-size:1.02rem}.todo.late{border-color:#e6a5a8;background:#fff8f7}
+  .qimg{max-width:100%;height:auto;display:block;border-radius:6px;margin:14px 0;background:#fff}.ph{min-height:180px;display:grid;place-items:center;color:var(--muted)}
+  .opts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.opt{font:inherit;font-size:1.25rem;font-weight:700;padding:14px 0;border-radius:12px;border:2px solid var(--line);background:var(--panel);cursor:pointer;color:var(--ink)}
+  .opt.sel{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}.opt.right{border-color:var(--good);background:var(--good-soft);color:var(--good)}.opt.wrong{border-color:var(--bad);background:var(--bad-soft);color:var(--bad)}
+  .fb{margin-top:12px;padding:10px 14px;border-radius:10px;font-weight:600}.fb.ok{background:var(--good-soft);color:var(--good)}.fb.no{background:var(--bad-soft);color:var(--bad)}.fb.i{background:var(--accent-soft);color:var(--accent)}
+  .sol{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}.sol .qimg{margin:6px 0;max-height:none}
+  .prog{height:6px;background:var(--chip);border-radius:9px;overflow:hidden;margin:10px 0 0}.prog i{display:block;height:100%;background:var(--accent)}
+  .dots{display:flex;flex-wrap:wrap;gap:5px;margin-top:14px}.dot{width:32px;height:32px;border-radius:8px;border:1px solid var(--line);background:var(--panel);font-size:.8rem;cursor:pointer;color:var(--muted)}.dot.ans{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}.dot.ok{background:var(--good-soft);color:var(--good);border-color:var(--good)}.dot.no{background:var(--bad-soft);color:var(--bad);border-color:var(--bad)}.dot.cur{outline:2px solid var(--accent);outline-offset:1px}.dot.fl{border:2px solid var(--warn)}
+  .timer{font-variant-numeric:tabular-nums;font-weight:700}.big{font-size:2.6rem;font-weight:800;margin:0;line-height:1.1}
+  .scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:middle}th{color:var(--muted);font-weight:600;font-size:.84rem;white-space:nowrap}
+  .rev{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
+  .gate{text-align:center;padding:36px 20px}.gate p{color:var(--muted);margin:0 auto 18px;max-width:460px}
+  input[type=text],input[type=datetime-local],input[type=number],select,textarea{font:inherit;width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+  .form{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.form label>span{display:block;font-size:.88rem;font-weight:650;color:var(--muted);margin-bottom:5px}
+  .pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-top:10px}.pk{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;display:flex;flex-direction:column}.pk.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+  .pk .hd{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:7px 10px;background:var(--chip);font-size:.84rem;font-weight:600;border:0;width:100%;font-family:inherit;color:var(--ink);cursor:pointer;text-align:left}.pk.on .hd{background:var(--accent);color:#fff}
+  .pk .im{height:130px;overflow:hidden;padding:6px;border:0;background:#fff;cursor:zoom-in;width:100%;text-align:left}.pk img{width:100%;display:block}
+  .stat4{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}.stat4 div{background:var(--chip);border-radius:12px;padding:10px 14px}.stat4 b{display:block;font-size:1.5rem;line-height:1.2}
+  .modal{position:fixed;inset:0;background:rgba(30,16,40,.5);display:flex;align-items:center;justify-content:center;padding:16px;z-index:9}.modal>div{background:var(--panel);border-radius:16px;padding:20px;max-width:420px;width:100%;max-height:92vh;overflow:auto}.modal.lg>div{max-width:820px}
+  .hidden{display:none!important}.demo{background:#221d2b;color:#fff;padding:8px 14px;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;font-size:.9rem}.demo button{font:inherit;border:1px solid #8d7ba3;background:none;color:#fff;border-radius:99px;padding:4px 14px;cursor:pointer}.demo .on{background:#fff;color:#221d2b}
+  footer{color:var(--muted);font-size:.8rem;margin-top:30px;text-align:center}
+  @media(max-width:560px){.card{padding:14px}.opt{font-size:1.1rem;padding:12px 0}.todo{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="demoBar"></div>
+<div class="wrap" id="wrap">
+  <header>
+    <div><h1 id="ttl"></h1><p class="sub" id="subt"></p></div>
+    <div class="flex"><div class="acct" id="acct"></div><button class="btn ghost small hidden" id="homeBtn"></button><button class="btn ghost small hidden" id="teachBtn"></button>
+      <div class="langsw" role="group" aria-label="Language"><button id="lgE">English</button><button id="lgC">中文</button></div></div>
+  </header>
+  <main id="main"></main>
+  <footer id="foot"></footer>
+</div>
+<div id="modalBox"></div>
+
+<script>
+"use strict";
+/* ---------- settings: paste the web app URL here after deploying Code.gs ---------- */
+const ACC={url:"https://script.google.com/macros/s/AKfycbxqmessUanMhw86lGhYHXJDwKQUposz2ISCZCwRDaOCZ_pe7Qp_l3RnbXMG63w05YFu_A/exec",cid:"91817011001-fj9tks7hkvk934to417krblgg3lv9k2q.apps.googleusercontent.com",dom:"fss.edu.hk"};
+
+const BOOKS={
+ "1":{n:["Heat and Gases","熱和氣體"],c:[["Temperature and Thermometers","溫度與溫度計"],["Internal Energy, Heat and Transfer Processes","內能、熱和傳熱過程"],["Temperature Change and Heat Capacity","溫度變化與熱容量"],["Change of State","物態變化"],["Gases","氣體"]]},
+ "2":{n:["Force and Motion","力和運動"],c:[["Motion","運動"],["Straight-line Motion","直線運動"],["Force and Motion (I)","力和運動（一）"],["Force and Motion (II)","力和運動（二）"],["Moment of a Force","力矩"],["Work, Energy and Power","功、能量和功率"],["Momentum","動量"],["Projectile Motion","拋體運動"],["Uniform Circular Motion","勻速圓周運動"],["Gravitation","引力"]]},
+ "3A":{n:["Wave Motion (Light)","波動（光）"],c:[["Reflection of Light","光的反射"],["Refraction of Light","光的折射"],["Lenses","透鏡"]]},
+ "3B":{n:["Wave Motion (Waves)","波動（波）"],o:3,c:[["Nature of Waves","波的本質"],["Wave Phenomena and Stationary Waves","波動現象和駐波"],["Wave Nature of Light and Electromagnetic Waves","光的波動性質和電磁波"],["Sound","聲音"]]},
+ "4":{n:["Electricity and Magnetism","電和磁"],c:[["Electrostatics","靜電學"],["Current, Voltage and Resistance","電流、電壓和電阻"],["Circuits in Practice","實用電路"],["Domestic Electricity","家居用電"],["Magnetic Fields","磁場"],["Force due to Magnetic Field","磁場產生的力"],["Electromagnetic Induction","電磁感應"],["Transformers and Transmission of Electricity","變壓器和輸電"]]},
+ "5":{n:["Radioactivity and Nuclear Energy","放射現象和核能"],c:[["Radiation and Radioactivity","輻射和放射現象"],["Atomic Structure and Radioactive Decay","原子結構和放射衰變"],["Nuclear Energy","核能"]]},
+ "E1":{n:["Astronomy and Space Science","天文學和航天科學"],c:[["Introduction to Astronomy","天文學導論"],["Motions of Celestial Bodies under Gravity","天體在引力下的運動"],["Stars and the Universe","恆星和宇宙"]]},
+ "E2":{n:["Atomic World","原子世界"],c:[["Particle Nature of Light","光的粒子性質"],["Towards the Modern Atomic Model","邁向現代原子模型"],["Probing into Nano Scale","探索納米尺度"]]},
+ "E3":{n:["Energy and Use of Energy","能量和能源的使用"],c:[["Electricity at Home","家居用電"],["Lighting","照明"],["Energy Efficiency in Building and Transportation","建築和運輸的能源效益"],["Energy Sources and Energy Consumption","能源和能源消耗"]]},
+ "E4":{n:["Medical Physics","醫學物理學"],c:[["Human Vision and Fibre Optic Endoscopy","人類視覺和光纖內窺鏡"],["Human Hearing and Ultrasound Scanning","人類聽覺和超聲波掃描"],["Medical Imaging Using Ionizing Radiation","使用致電離輻射的醫學造影"]]}
+};
+const REVR={"1A":"1–4","1B":"1–5","2A":"1–5","2B":"1–8","2C":"1–10","3A":"1–3","3B":"4–7","4A":"1–4","4B":"5–8","5":"1–3","E1":"1–3","E2":"1–3","E3":"1–4","E4":"1–3"};
+const L2=(e,c)=>lang==="C"?c:e;            // short bilingual text helper
+let lang="E",Q=[],QM=new Map(),user=null,tok=null,tokExp=0,ME=null,S=null,TD=null,timerId=null,view="home",accMsg="",clockOff=0,demoWho="t";
+const $=id=>document.getElementById(id);
+const esc=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const store={get(k,d){try{return JSON.parse(localStorage.getItem("chmc_"+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem("chmc_"+k,JSON.stringify(v))}catch(e){}}};
+const now=()=>Date.now()+clockOff;
+const chNo=q=>q.r?"R"+q.r:String(q.c+0);
+const ckey=q=>q.b+":"+(q.r?"R"+q.r:q.c);
+const chNum=(b,c)=>c;                       // chapter number as printed in the book
+const chIdx=(b,c)=>c-1-(BOOKS[b].o||0);
+function chName(k){const[b,c]=k.split(":");if(c[0]==="R")return L2(`Revision ${c.slice(1)} (Ch ${REVR[c.slice(1)]})`,`複習 ${c.slice(1)}（第 ${REVR[c.slice(1)]} 課）`);return BOOKS[b].c[chIdx(b,+c)][lang==="C"?1:0]}
+const chLong=k=>{const[b,c]=k.split(":");return c[0]==="R"?L2(`Book ${b} · `,`第 ${b} 冊 · `)+chName(k):L2(`Book ${b} Ch ${c} · `,`第 ${b} 冊第 ${c} 課 · `)+chName(k)};
+const lvl=q=>q.l==="F"?L2("Foundation","基礎"):L2("Advanced","進階");
+const qName=q=>q.r?L2(`Book ${q.b} Revision ${q.r}`,`第 ${q.b} 冊複習 ${q.r}`)+` · ${lvl(q)} Q${q.n}`:L2(`Book ${q.b} Ch ${q.c}`,`第 ${q.b} 冊第 ${q.c} 課`)+` · ${lvl(q)} ${qNo(q)}`;
+const qNo=q=>(q.w?"2026-":"")+"Q"+q.n;
+const pct=(a,b)=>b?Math.round(100*a/b):0;
+const mcol=p=>p>=75?"var(--good)":p>=50?"#c98a00":"var(--bad)";
+const fmtT=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;
+const fmtD=(t,y)=>t?new Intl.DateTimeFormat(lang==="C"?"zh-HK":"en-GB",{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",hour12:false,...(y?{year:"numeric"}:{})}).format(new Date(t)):"—";
+function dueIn(t){const h=(new Date(t)-now())/36e5;if(h<0)return L2("overdue","已逾期");if(h<24)return L2(`due in ${Math.max(1,Math.round(h))} h`,`尚餘 ${Math.max(1,Math.round(h))} 小時`);return L2(`due in ${Math.round(h/24)} day(s)`,`尚餘 ${Math.round(h/24)} 天`)}
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+/* ---------- pop-ups (work everywhere, including phones) ---------- */
+function modal(html,cls){$("modalBox").innerHTML=`<div class="modal ${cls||""}"><div role="dialog" aria-modal="true">${html}</div></div>`;const m=$("modalBox").firstChild;m.onclick=e=>{if(e.target===m)m.dispatchEvent(new Event("cancel"))};const f=m.querySelector("button,textarea");f&&f.focus();return m}
+const closeM=()=>{$("modalBox").innerHTML=""};
+function ask(msg,yes,no){return new Promise(r=>{const m=modal(`<p style="margin:0 0 16px;font-weight:600">${esc(msg)}</p><div class="flex" style="justify-content:flex-end">${no===null?"":`<button class="btn ghost small" id="mN">${esc(no||L2("Cancel","取消"))}</button>`}<button class="btn small" id="mY">${esc(yes||"OK")}</button></div>`);
+  const d=v=>{closeM();r(v)};$("mY").onclick=()=>d(true);if($("mN"))$("mN").onclick=()=>d(false);m.addEventListener("cancel",()=>d(false))})}
+const tell=msg=>ask(msg,"OK",null);
+
+/* ---------- server ---------- */
+async function api(body){
+  if(window.DEMO){await new Promise(r=>setTimeout(r,120));try{return JSON.parse(JSON.stringify(DEMO.handle(JSON.parse(JSON.stringify(body)),DEMO.users[demoWho])))}catch(e){return{ok:false,error:e.message}}}
+  if(!tok||Date.now()>tokExp-30000){try{google.accounts.id.prompt()}catch(e){}throw new Error(L2("Your sign-in has expired. Please sign in again.","登入已過期，請重新登入。"))}
+  const r=await fetch(ACC.url,{method:"POST",body:JSON.stringify({...body,token:tok})});return r.json()}
+async function call(b){const d=await api(b);if(!d.ok)throw new Error(d.error||"error");return d}
+
+/* ---------- locked images and answers ---------- */
+const cache=new Map(),AK=new Map(),AN=new Map();
+const hex=h=>new Uint8Array(h.match(/../g).map(x=>parseInt(x,16)));
+async function raw(p){if(window.DEMO)return Uint8Array.from(atob(DEMO.B[p]),c=>c.charCodeAt(0));const r=await fetch(p+".bin");if(!r.ok)throw new Error("file "+r.status);return new Uint8Array(await r.arrayBuffer())}
+async function open_(p,keyHex){const b=await raw(p),k=await crypto.subtle.importKey("raw",hex(keyHex),"AES-GCM",false,["decrypt"]);return new Uint8Array(await crypto.subtle.decrypt({name:"AES-GCM",iv:b.slice(0,12)},k,b.slice(12)))}
+function memo(k,f){if(!cache.has(k)){const p=f();cache.set(k,p);p.catch(()=>cache.delete(k))}return cache.get(k)}
+const qUrl=id=>memo("q"+id+lang,async()=>URL.createObjectURL(new Blob([await open_(`q/${id}-${lang}`,ME.img)],{type:"image/png"})));
+const sol=id=>memo("a"+id+lang,async()=>{const b=await open_(`a/${id}-${lang}`,AK.get(id));AN.set(id,String.fromCharCode(b[0]));return{a:String.fromCharCode(b[0]),url:b.length>1?URL.createObjectURL(new Blob([b.slice(1)],{type:"image/png"})):null}});
+async function getKeys(ids){const need=ids.filter(i=>!AK.has(i));if(!need.length)return;const d=await call({action:"keys",ids:need});Object.entries(d.keys).forEach(([k,v])=>AK.set(k,v))}
+const io="IntersectionObserver"in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);fill(e.target)}}),{rootMargin:"300px"}):null;
+async function fill(im){try{const u=im.dataset.q?await qUrl(im.dataset.q):(await sol(im.dataset.s)).url;if(u){im.src=u;im.onload=()=>{if(!im.dataset.f)im.style.width=Math.round(im.naturalWidth*.72)+"px"}}else im.replaceWith(Object.assign(document.createElement("p"),{className:"hint",textContent:L2("No further explanation for this question.","此題沒有附加解釋。")}))}catch(e){im.alt=L2("Could not load this image. Check your connection and reload.","未能載入圖片，請檢查網絡並重新載入。")}}
+function images(root){root.querySelectorAll("img[data-q]:not([src]),img[data-s]:not([src])").forEach(i=>io?io.observe(i):fill(i))}
+const qImg=(id,fit)=>`<img class="qimg" data-q="${id}" ${fit?"data-f=1":""} alt="${esc(qName(QM.get(id)))}">`;
+const solBox=id=>`<div class="sol"><b>${L2("Solution","題解")}</b><img class="qimg" data-s="${id}" alt="${L2("Solution","題解")}"></div>`;
+
+/* ---------- saving ---------- */
+const uk=k=>k+"_"+(user?user.email:"");
+let saving=Promise.resolve();
+function save(attempt){const p=store.get(uk("pend"),[]);if(attempt)p.push(attempt);store.set(uk("pend"),p);status("s");
+  saving=saving.then(async()=>{const w=user.email;try{do{const q=store.get(uk("pend"),[]);await call({action:"save",attempt:q[0]||null,wrong:ME.wrong,flagged:ME.flagged});if(user.email!==w)return;const z=store.get(uk("pend"),[]);z.shift();store.set(uk("pend"),z)}while(store.get(uk("pend"),[]).length);status("ok")}catch(e){status("e",e.message)}});return saving}
+function status(s,m){accMsg=s==="s"?L2("Saving…","儲存中…"):s==="ok"?L2("✓ Saved","✓ 已儲存"):s==="e"?"⚠ "+m:"";bar()}
+function weekN(){const x=new Date();x.setHours(0,0,0,0);x.setDate(x.getDate()-((x.getDay()+6)%7));return ME.hist.filter(h=>new Date(h[0])>=x).reduce((a,h)=>a+h[1],0)}
+function bar(){
+  $("ttl").textContent=L2("Physics Chapter MC Practice","物理科 分課多項選擇題練習");$("subt").textContent=view==="teacher"?L2("Teacher page","教師頁面"):L2("Practise by book and chapter, and do your assignments","按書冊和課題練習，並完成老師指派的功課");
+  $("foot").textContent=L2("For internal teaching use only. Questions © Oxford University Press.","只供校內教學用途。題目版權屬牛津大學出版社所有。");
+  $("lgE").className=lang==="E"?"on":"";$("lgC").className=lang==="C"?"on":"";document.documentElement.lang=lang==="C"?"zh-Hant":"en";
+  $("homeBtn").textContent=L2("Home","主頁");$("homeBtn").classList.toggle("hidden",!ME||view==="home");
+  $("teachBtn").textContent=L2("Teacher page","教師頁面");$("teachBtn").classList.toggle("hidden",!ME||!ME.teacher||view==="teacher"||view==="quiz");
+  $("wrap").classList.toggle("wide",view==="teacher");
+  if(!ME){$("acct").innerHTML="";return}
+  const t=ME.hist.reduce((a,h)=>a+h[1],0),w=weekN();
+  $("acct").innerHTML=`<b>${esc(user.name)}</b>${ME.cls?`<span class="pill">${esc(ME.cls)}</span>`:""}${ME.teacher?"":`<span class="pill">${L2(`${t} questions done`,`已完成 ${t} 題`)}</span><span class="pill">${L2("This week","本週")} <b>${w}/${ME.goal}</b></span>`}<span>${esc(accMsg)}</span>${window.DEMO?"":`<button class="btn ghost small" id="outB">${L2("Sign out","登出")}</button>`}`;
+  if($("outB"))$("outB").onclick=signOut}
+
+/* ---------- mastery (from saved history) ---------- */
+function perQ(){const r=new Map();ME.hist.forEach(h=>{const w=new Set(h[4].split(" "));h[3].split(" ").filter(Boolean).forEach(q=>r.set(q,!w.has(q)))});return r}
+function mastery(){const p=perQ(),m={};Q.forEach(q=>{const k=ckey(q);(m[k]=m[k]||{n:0,d:0,c:0}).n++;if(p.has(q.id)){m[k].d++;if(p.get(q.id))m[k].c++}});return m}
+
+/* ---------- home ---------- */
+const P0={books:["1"],chs:[],lv:["F","A"],ext:true,num:"10",mode:"practice",order:"random"};let P={...P0};
+const avail=()=>{const h=new Set(ME.hold);return Q.filter(q=>!h.has(q.id))};
+const pool=()=>avail().filter(q=>P.chs.includes(ckey(q))&&P.lv.includes(q.l)&&(P.ext||!q.x));
+function chaptersOf(b){const s=[];Q.filter(q=>q.b===b).forEach(q=>{const k=ckey(q);if(!s.includes(k))s.push(k)});return s.sort((x,y)=>{const a=x.split(":")[1],c=y.split(":")[1],ra=a[0]==="R",rc=c[0]==="R";return ra-rc||(ra?a.localeCompare(c):a-c)})}
+const chip=(on,l,a)=>`<button class="chip" aria-pressed="${on}" ${a}>${l}</button>`;
+function home(){
+  view="home";S=null;clearInterval(timerId);if(location.hash==="#teacher")history.replaceState(null,"",location.pathname+location.search);bar();
+  const m=mastery(),n=pool().length,books=Object.keys(BOOKS).filter(b=>Q.some(q=>q.b===b));P.books=P.books.filter(b=>books.includes(b));
+  const W=ME.wrong.filter(i=>QM.has(i)&&!ME.hold.includes(i)),F=ME.flagged.filter(i=>QM.has(i));
+  $("main").innerHTML=(ME.teacher?"":todoCard())+`
+  <section class="card"><h2>${L2("Practise by chapter","分課練習")}</h2>
+    <div class="row"><p class="lab">${L2("1. Choose a book","1. 選擇書冊")}</p><div class="chips">${books.map(b=>chip(P.books.includes(b),`${L2("Book","第")} ${b}${L2("","冊")} · ${BOOKS[b].n[lang==="C"?1:0]}`,`data-book="${b}"`)).join("")}</div></div>
+    <div class="row"><p class="lab">${L2("2. Choose chapters or revision sets","2. 選擇課題或複習")}</p>${P.books.length?P.books.map(b=>`<div style="margin-bottom:12px">${P.books.length>1?`<p class="hint" style="margin:0 0 6px"><b>${L2("Book "+b,`第 ${b} 冊`)}</b></p>`:""}<div class="chl">${chaptersOf(b).map(k=>{const x=m[k],c=k.split(":")[1],p=pct(x.c,x.d),ex=Q.filter(q=>ckey(q)===k).every(q=>q.x);
+      return `<button class="ch" aria-pressed="${P.chs.includes(k)}" data-ch="${k}"><span class="no">${c[0]==="R"?L2("Rev","複習"):c}</span><span class="tx">${esc(chName(k))}${ex?` <span class="tag w">${L2("Ext","延伸")}</span>`:""}<small>${x.d?L2(`${x.d} of ${x.n} done · ${p}% correct`,`已做 ${x.d}/${x.n} 題 · 答對 ${p}%`):L2(`${x.n} questions`,`${x.n} 題`)}</small><span class="mb" style="display:block"><i style="width:${pct(x.d,x.n)}%;background:${mcol(p)}"></i></span></span></button>`}).join("")}</div></div>`).join("")+`<div class="flex"><button class="btn ghost small" id="allC">${L2("Select all","全選")}</button><button class="btn ghost small" id="noC">${L2("Clear","清除")}</button></div>`:`<p class="hint">${L2("Choose a book first.","請先選擇書冊。")}</p>`}</div>
+    <div class="row"><p class="lab">${L2("3. Level","3. 程度")}</p><div class="chips">${chip(P.lv.includes("F"),L2("Foundation","基礎"),'data-lv="F"')}${chip(P.lv.includes("A"),L2("Advanced","進階"),'data-lv="A"')}${chip(P.ext,L2("Include extension","包括延伸部分"),'id="extC"')}</div></div>
+    <div class="row"><p class="lab">${L2("4. Number of questions","4. 題目數量")}</p><div class="chips">${["5","10","20","all"].map(v=>chip(P.num===v,v==="all"?L2("All","全部"):v,`data-num="${v}"`)).join("")}</div></div>
+    <div class="row"><p class="lab">${L2("5. Mode","5. 模式")}</p><div class="chips">${chip(P.mode==="practice",L2("Practice","練習"),'data-mode="practice"')}${chip(P.mode==="exam",L2("Exam","考試"),'data-mode="exam"')}</div><p class="hint">${P.mode==="practice"?L2("See the answer and solution after each question.","每題作答後即時顯示答案及題解。"):L2("Timed at 1.5 minutes per question. Answers are shown at the end.","每題 1.5 分鐘計時，完成後才顯示答案。")}</p></div>
+    <div class="flex"><button class="btn" id="go" ${n?"":"disabled"}>${L2("Start","開始")}</button><span class="hint" style="margin:0">${P.chs.length&&!n&&Q.some(q=>P.chs.includes(ckey(q))&&P.lv.includes(q.l)&&(P.ext||!q.x))?L2("These questions are all in your open assignments.","這些題目全部屬於你未完成的功課。"):P.chs.length?L2(`${n} question(s) match your choices`,`共有 ${n} 題符合你的選擇`):L2("Choose at least one chapter.","請選擇最少一個課題。")}</span></div>
+    ${ME.hold.length?`<p class="hint">${L2(`${ME.hold.length} question(s) from your open assignments are kept out of practice until you finish them.`,`你有 ${ME.hold.length} 題屬於未完成的功課，完成後才可在此練習。`)}</p>`:""}
+  </section>
+  <section class="card"><h2>${L2("My wrong questions","我的錯題")}</h2><p style="margin:0 0 10px">${W.length?L2(`You have ${W.length} question(s) to try again. Each one leaves the list when you get it right.`,`你有 ${W.length} 題需要重做，答對後會自動移除。`):L2("No wrong questions saved yet.","暫時未有錯題紀錄。")}</p><button class="btn ghost small" id="wrB" ${W.length?"":"disabled"}>${L2("Practise these","練習錯題")}</button></section>
+  <section class="card"><h2>${L2("My flagged questions","我的標記題目")}</h2><p style="margin:0 0 10px">${F.length?L2(`You have flagged ${F.length} question(s) to review.`,`你已標記 ${F.length} 題，留待溫習。`):L2("Press “Flag” while doing a question to save it here.","做題時按「標記」即可把題目儲存到這裏。")}</p><button class="btn ghost small" id="flB" ${F.length?"":"disabled"}>${L2("Practise these","練習這些題目")}</button></section>`;
+  const M=$("main"),re=()=>{const y=scrollY;home();scrollTo(0,y)},on=(s,f)=>M.querySelectorAll(s).forEach(b=>b.onclick=()=>{f(b.dataset,b);re()});
+  const tg=(a,v)=>a.includes(v)?a.filter(x=>x!==v):[...a,v];
+  on("[data-book]",d=>{P.books=tg(P.books,d.book);P.books.sort((a,b)=>Object.keys(BOOKS).sort(bs).indexOf(a)-Object.keys(BOOKS).sort(bs).indexOf(b));P.chs=P.chs.filter(k=>P.books.includes(k.split(":")[0]))});
+  on("[data-ch]",d=>{P.chs=tg(P.chs,d.ch)});on("[data-lv]",d=>{P.lv=tg(P.lv,d.lv)});on("#extC",()=>{P.ext=!P.ext});on("[data-num]",d=>{P.num=d.num});on("[data-mode]",d=>{P.mode=d.mode});
+  on("#allC",()=>{P.chs=P.books.flatMap(chaptersOf)});on("#noC",()=>{P.chs=[]});
+  $("go").onclick=()=>{let q=shuffle(pool());if(P.num!=="all")q=q.slice(0,+P.num);begin(q,P.mode,"Practice")};
+  $("wrB").onclick=()=>begin(shuffle(W.map(i=>QM.get(i))),"practice","Wrong-question redo");$("flB").onclick=()=>begin(shuffle(F.map(i=>QM.get(i))),"practice","Flagged review");
+  M.querySelectorAll("[data-as]").forEach(b=>b.onclick=()=>openAsg(b.dataset.as));
+}
+const bs=(a,b)=>["1","2","3A","3B","4","5","E1","E2","E3","E4"].indexOf(a)-["1","2","3A","3B","4","5","E1","E2","E3","E4"].indexOf(b);
+function todoCard(){
+  if(!ME.cls)return `<section class="card"><h2>${L2("My assignments","我的功課")}</h2><p class="hint">${L2("Your account isn't on a class list yet. Please tell your teacher, so that you can see your assignments. You can still practise below.","你的帳戶尚未加入班別名單，請通知老師，才可看到功課。你仍可在下方自行練習。")}</p></section>`;
+  const A=[...ME.assignments],todo=A.filter(a=>a.canTry||!a.opened).sort((a,b)=>new Date(a.due)-new Date(b.due)),done=A.filter(a=>!a.canTry&&a.opened).sort((a,b)=>new Date(b.due)-new Date(a.due));
+  const row=a=>{const od=a.past&&a.canTry,n=a.qs.length;let st="",btn="";
+    if(!a.opened)st=`<span class="tag n">${L2("Opens","開放")} ${fmtD(a.open)}</span>`;
+    else if(a.canTry){st=`<span class="tag ${od?"b":a.used?"w":""}">${a.used?L2(`Best ${a.best}/${n} · ${a.tries-a.used} attempt(s) left`,`最佳 ${a.best}/${n} · 尚餘 ${a.tries-a.used} 次`):dueIn(a.due)}</span>`;btn=`<button class="btn small" data-as="${esc(a.id)}">${a.used?L2("Try again","再做一次"):store.get(uk("as_"+a.id),null)?L2("Continue","繼續"):L2("Start","開始")}</button>`}
+    else if(!a.used)st=`<span class="tag b">${L2("Not done","未完成")}</span>`;
+    else{st=`<span class="tag g">${L2("Done","已完成")} ${a.best}/${n}</span>${a.wasLate?`<span class="tag w">${L2("Late","遲交")}</span>`:""}`}
+    if(!a.canTry&&a.reveal)btn=`<button class="btn ghost small" data-as="${esc(a.id)}">${L2("Answers","查看答案")}</button>`;else if(!a.canTry&&a.used)btn=`<span class="hint" style="margin:0">${L2("Answers after the due date","截止日期後顯示答案")}</span>`;
+    return `<div class="todo ${od||(!a.canTry&&!a.used&&a.opened)?"late":""}"><div><b>${esc(a.title)}</b><div class="hint" style="margin:2px 0 6px">${L2("Due","截止")} ${fmtD(a.due)}${a.opened?` · ${n} ${L2("questions","題")}`:""}${a.tries>1?` · ${L2(`${a.tries} attempts`,`可做 ${a.tries} 次`)}`:""}</div>${a.note?`<div style="font-size:.92rem;margin-bottom:6px">${esc(a.note)}</div>`:""}${st}</div><div>${btn}</div></div>`};
+  return `<section class="card"><h2>${L2("My assignments","我的功課")}</h2>${todo.length?todo.map(row).join(""):`<p style="margin:0">${L2("Nothing due. Well done!","沒有未完成的功課，做得好！")}</p>`}${done.length?`<details style="margin-top:14px" ${todo.length?"":"open"}><summary style="cursor:pointer;color:var(--accent);font-weight:600">${L2(`Finished and past (${done.length})`,`已完成及過往功課（${done.length}）`)}</summary>${done.map(row).join("")}</details>`:""}</section>`}
+
+/* ---------- doing questions ---------- */
+async function begin(qs,mode,type,asg){
+  if(!qs.length)return;
+  S={qs,mode,type,asg,i:0,ans:qs.map(()=>null),t0:Date.now(),limit:mode==="exam"?Math.round(qs.length*90):0};
+  if(mode==="practice"){$("main").innerHTML=`<section class="card ph">${L2("Preparing your questions…","正在準備題目…")}</section>`;
+    try{await getKeys(qs.map(q=>q.id));S.qs=qs=qs.filter(q=>AK.has(q.id));S.ans=qs.map(()=>null);if(!qs.length)throw new Error(L2("These questions are in an assignment you haven't finished.","這些題目屬於你未完成的功課。"));}catch(e){await tell(e.message);home();return}}
+  if(asg){const k=store.get(uk("as_"+asg.id),null);if(k&&k.used===asg.used&&k.ids.length===qs.length&&k.ids.every(i=>asg.qs.includes(i))){S.qs=k.ids.map(i=>QM.get(i));S.ans=k.ans;S.t0=Date.now()-k.sec*1000}}
+  view="quiz";bar();clearInterval(timerId);if(S.limit)timerId=setInterval(tick,1000);quiz();scrollTo(0,0)}
+const used=()=>Math.floor((Date.now()-S.t0)/1000);
+function tick(){const l=S.limit-used(),e=$("tm");if(e)e.textContent=fmtT(Math.max(0,l));if(l<=0){clearInterval(timerId);tell(L2("Time is up!","時間到！"));finish()}}
+function keep(){if(S.asg)store.set(uk("as_"+S.asg.id),{used:S.asg.used,ids:S.qs.map(q=>q.id),ans:S.ans,sec:used()})}
+async function quiz(){
+  const q=S.qs[S.i],n=S.qs.length,a=S.ans[S.i],shown=S.mode==="practice"&&a,fl=ME.flagged.includes(q.id);
+  $("main").innerHTML=`<section class="card">
+    ${S.asg?`<div class="flex sp" style="margin-bottom:8px"><b>${esc(S.asg.title)}</b><span class="tag ${S.asg.past?"b":""}">${dueIn(S.asg.due)}</span></div>`:""}
+    <div class="flex sp" style="font-size:.92rem;color:var(--muted)"><span>${L2(`Question ${S.i+1} of ${n}`,`第 ${S.i+1} 題（共 ${n} 題）`)} &nbsp;<span class="tag">${esc(chName(ckey(q)))}</span>${q.x?`<span class="tag w">${L2("Extension","延伸")}</span>`:""}</span>${S.limit?`<span class="timer" id="tm">${fmtT(Math.max(0,S.limit-used()))}</span>`:`<span style="font-size:.84rem">${esc(qName(q))}</span>`}</div>
+    <div class="prog"><i style="width:${pct(S.ans.filter(Boolean).length,n)}%"></i></div>
+    <div style="min-height:160px">${qImg(q.id)}</div>
+    <div class="opts">${["A","B","C","D"].map(l=>`<button class="opt" data-l="${l}">${l}</button>`).join("")}</div><div id="fb" aria-live="polite"></div>
+    <div class="flex sp" style="margin-top:16px"><div class="flex"><button class="btn ghost small" id="pv" ${S.i?"":"disabled"}>${L2("← Prev","← 上一題")}</button><button class="btn ghost small" id="fg" aria-pressed="${fl}">${fl?L2("⚑ Flagged","⚑ 已標記"):L2("⚐ Flag","⚐ 標記")}</button></div>
+      <div class="flex"><button class="btn ghost small" id="qt">${S.asg?L2("Save and leave","儲存並離開"):L2("Quit","離開")}</button><button class="btn small" id="nx">${S.i===n-1?(S.asg?L2("Submit","提交"):L2("Finish","完成")):L2("Next →","下一題 →")}</button></div></div>
+    <div class="dots">${S.qs.map((x,k)=>{const v=S.ans[k],c=S.mode==="practice"&&v?(v===AN.get(x.id)?"ok":"no"):v?"ans":"";return`<button class="dot ${c} ${k===S.i?"cur":""} ${ME.flagged.includes(x.id)?"fl":""}" data-d="${k}" aria-label="${L2("Question","第")} ${k+1}">${k+1}</button>`}).join("")}</div></section>`;
+  const M=$("main");images(M);
+  M.querySelectorAll("[data-l]").forEach(b=>{if(a===b.dataset.l&&!shown)b.classList.add("sel");b.onclick=()=>choose(b.dataset.l)});
+  M.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{S.i=+b.dataset.d;quiz()});
+  $("pv").onclick=()=>move(-1);$("nx").onclick=()=>move(1);$("fg").onclick=()=>{flag(q.id);quiz()};
+  $("qt").onclick=async()=>{if(S.asg){keep();home();return}if(await ask(L2("Quit this set? Your answers will be lost.","確定離開？你的答案不會儲存。"),L2("Quit","離開")))home()};
+  if(S.i+1<n)qUrl(S.qs[S.i+1].id).catch(()=>{});
+  if(S.mode==="practice")sol(q.id).catch(()=>{});
+  if(shown){const s=await sol(q.id),i=S&&S.qs[S.i];if(i!==q)return;M.querySelectorAll("[data-l]").forEach(b=>{if(b.dataset.l===s.a)b.classList.add("right");else if(b.dataset.l===a)b.classList.add("wrong")});
+    $("fb").innerHTML=`<div class="fb ${a===s.a?"ok":"no"}">${a===s.a?L2("✓ Correct!","✓ 答對了！"):L2(`✗ The answer is ${s.a}.`,`✗ 答案是 ${s.a}。`)}</div>${solBox(q.id)}<button class="btn ghost small" id="hp">${L2("I need more help","我需要更多幫助")}</button>`;images($("fb"));$("hp").onclick=()=>help(q.id)}}
+async function choose(l){if(S.mode==="practice"){if(S.ans[S.i])return;const i=S.i;await sol(S.qs[i].id).catch(()=>{});if(!S)return;S.ans[i]=l}else S.ans[S.i]=l;keep();quiz()}
+function flag(id){ME.flagged=ME.flagged.includes(id)?ME.flagged.filter(x=>x!==id):[...ME.flagged,id];save()}
+function help(id){const m=modal(`<h2 style="margin:0 0 8px;font-size:1.05rem">${L2("Ask your teacher","請教老師")}</h2><p class="hint" style="margin:0 0 8px">${esc(qName(QM.get(id)))}</p><textarea id="hT" rows="3" placeholder="${L2("What don't you understand?","你不明白哪一部分？")}"></textarea><div class="flex" style="justify-content:flex-end;margin-top:12px"><button class="btn ghost small" id="hN">${L2("Cancel","取消")}</button><button class="btn small" id="hY">${L2("Send","傳送")}</button></div>`);
+  m.addEventListener("cancel",closeM);$("hT").focus();$("hN").onclick=closeM;$("hY").onclick=async()=>{const t=$("hT").value;closeM();try{await call({action:"help",id,msg:t});tell(L2("Sent to your teacher.","已傳送給老師。"))}catch(e){tell(e.message)}}}
+async function move(d){if(S.i+d<S.qs.length){S.i=Math.max(0,S.i+d);quiz();scrollTo(0,0);return}
+  const left=S.ans.filter(x=>!x).length;
+  if(S.asg){if(!await ask((left?L2(`${left} question(s) not answered. `,`尚有 ${left} 題未作答。`):"")+L2("Submit this assignment? You can't change your answers afterwards.","確定提交功課？提交後不能更改答案。"),L2("Submit","提交")))return;submit();return}
+  if(left&&!await ask(L2(`${left} question(s) not answered. Finish anyway?`,`尚有 ${left} 題未作答，確定完成？`),L2("Finish","完成")))return;finish()}
+document.addEventListener("keydown",e=>{if(!S||view!=="quiz"||$("modalBox").firstChild||/INPUT|TEXTAREA/.test(e.target.tagName))return;const k=e.key.toUpperCase();if(/^[A-D]$/.test(k)&&!e.ctrlKey&&!e.metaKey)choose(k);else if(e.key==="ArrowRight"&&S.i<S.qs.length-1)move(1);else if(e.key==="ArrowLeft"&&S.i)move(-1)});
+
+async function finish(){
+  clearInterval(timerId);if(!S||S.over)return;S.over=1;const sec=used();
+  $("main").innerHTML=`<section class="card ph">${L2("Checking your answers…","正在批改…")}</section>`;
+  try{await getKeys(S.qs.map(q=>q.id));await Promise.all(S.qs.map(q=>sol(q.id)))}catch(e){S.over=0;await tell(e.message);quiz();return}
+  const ids=S.qs.map(q=>q.id),ok=k=>S.ans[k]===AN.get(ids[k]),w=ids.filter((_,k)=>!ok(k)),answers={};ids.forEach((i,k)=>answers[i]=S.ans[k]||"");
+  ME.wrong=[...new Set([...ME.wrong.filter(i=>!ids.includes(i)),...w])];ME.hist.push([new Date().toISOString(),ids.length,ids.length-w.length,ids.join(" "),w.join(" ")]);
+  save({type:S.type,chapters:[...new Set(S.qs.map(q=>`${q.b} ${q.r?"Rev "+q.r:"Ch "+q.c}`))],mode:S.mode,qIds:ids,answers,seconds:sec});
+  results(ids,S.ans,ids.length-w.length,sec)}
+function results(ids,ans,c,sec,o={}){
+  view="results";bar();const by={};ids.forEach((i,k)=>{const x=by[ckey(QM.get(i))]=by[ckey(QM.get(i))]||[0,0];x[1]++;if(ans[k]===AN.get(i))x[0]++});const w=ids.filter((i,k)=>ans[k]!==AN.get(i));
+  $("main").innerHTML=`<section class="card"><h2>${esc(o.title||L2("Result","成績"))}</h2><p class="big">${pct(c,ids.length)}%</p><p class="sub">${L2(`${c} out of ${ids.length} correct`,`答對 ${c} 題（共 ${ids.length} 題）`)}${sec?` · ${fmtT(sec)}`:""}</p>
+    <table style="margin-top:14px"><thead><tr><th>${L2("Chapter","課題")}</th><th>${L2("Correct","答對")}</th><th></th></tr></thead><tbody>${Object.entries(by).map(([k,[a,b]])=>`<tr><td>${esc(chLong(k))}</td><td>${a} / ${b}</td><td style="width:28%"><div class="mb" style="margin:0"><i style="width:${pct(a,b)}%;background:${mcol(pct(a,b))}"></i></div></td></tr>`).join("")}</tbody></table>
+    <div class="flex" style="margin-top:18px"><button class="btn" id="hm">${L2("Back to home","返回主頁")}</button>${w.length?`<button class="btn ghost" id="rd">${L2(`Redo ${w.length} wrong`,`重做 ${w.length} 題錯題`)}</button>`:""}</div></section>
+    <section class="card"><div class="flex sp"><h2 style="margin:0">${L2("Review","檢討")}</h2><button class="chip" id="ow" aria-pressed="${w.length>0}">${L2("Wrong only","只看錯題")}</button></div><div id="rv"></div></section>`;
+  const draw=()=>{const only=$("ow").getAttribute("aria-pressed")==="true";$("rv").innerHTML=ids.map((i,k)=>{const a=ans[k],r=AN.get(i);if(only&&a===r)return"";return`<div class="rev"><div class="flex sp"><b>${esc(qName(QM.get(i)))}</b><span class="flex"><button class="btn ghost small" data-hp="${i}">${L2("I need more help","我需要更多幫助")}</button><button class="btn ghost small" data-fg="${i}">${ME.flagged.includes(i)?L2("⚑ Flagged","⚑ 已標記"):L2("⚐ Flag","⚐ 標記")}</button></span></div>${qImg(i)}<div>${L2("Your answer","你的答案")}: <b style="color:${a===r?"var(--good)":"var(--bad)"}">${a||"—"}</b> &nbsp; ${L2("Answer","答案")}: <b style="color:var(--good)">${r}</b></div>${solBox(i)}</div>`}).join("")||`<p>${L2("All correct!","全部答對！")}</p>`;images($("rv"));$("rv").querySelectorAll("[data-fg]").forEach(b=>b.onclick=()=>{flag(b.dataset.fg);b.textContent=ME.flagged.includes(b.dataset.fg)?L2("⚑ Flagged","⚑ 已標記"):L2("⚐ Flag","⚐ 標記")});$("rv").querySelectorAll("[data-hp]").forEach(b=>b.onclick=()=>help(b.dataset.hp))};
+  draw();$("ow").onclick=()=>{$("ow").setAttribute("aria-pressed",$("ow").getAttribute("aria-pressed")!=="true");draw()};$("hm").onclick=home;if($("rd"))$("rd").onclick=()=>begin(w.map(i=>QM.get(i)),"practice","Wrong-question redo");scrollTo(0,0);S={redraw:()=>results(ids,ans,c,sec,o)}}
+
+/* ---------- assignments (student) ---------- */
+async function openAsg(id){const a=ME.assignments.find(x=>x.id===id);if(!a)return;
+  if(a.canTry){let q=a.qs.map(i=>QM.get(i)).filter(Boolean);if(a.shuffle)q=shuffle(q);begin(q,"assignment","Assignment",a);return}
+  $("main").innerHTML=`<section class="card ph">${L2("Loading…","載入中…")}</section>`;
+  try{await getKeys(a.qs);await Promise.all(a.qs.map(sol));const an=a.qs.map(i=>a.last?a.last[i]:"");results(a.qs,an,a.qs.filter((i,k)=>an[k]===AN.get(i)).length,0,{title:a.title})}catch(e){await tell(e.message);home()}}
+async function submit(){
+  const s=S,answers={},sec=used();s.qs.forEach((q,k)=>answers[q.id]=s.ans[k]||"");keep();
+  $("main").innerHTML=`<section class="card ph">${L2("Submitting…","正在提交…")}</section>`;let d;
+  try{d=await call({action:"submit",aid:s.asg.id,answers,seconds:sec})}catch(e){S=s;view="quiz";await tell(L2("Not submitted: ","未能提交：")+e.message+L2(" Your answers are kept on this device."," 你的答案已保留在此裝置。"));quiz();return}
+  store.set(uk("as_"+s.asg.id),null);S=null;try{await reload()}catch(e){}
+  if(d.reveal){try{await getKeys(s.qs.map(q=>q.id));await Promise.all(s.qs.map(q=>sol(q.id)));const ids=s.qs.map(q=>q.id),w=ids.filter((i,k)=>s.ans[k]!==AN.get(i));if(w.length){ME.wrong=[...new Set([...ME.wrong,...w])];save()}results(ids,s.ans,d.correct,sec,{title:s.asg.title});return}catch(e){}}
+  view="results";bar();$("main").innerHTML=`<section class="card"><h2>${esc(s.asg.title)}</h2><p class="fb ok" style="margin-top:0">${L2("Submitted.","已提交。")}${d.late?" "+L2("Marked as late.","已記錄為遲交。"):""}</p><p class="big">${d.correct} / ${d.total}</p><p>${d.canTry?L2(`You have ${d.left} attempt(s) left. Answers are shown after your last attempt.`,`你尚可再做 ${d.left} 次，完成最後一次後會顯示答案。`):L2(`Answers and solutions will be shown after the due date (${fmtD(s.asg.due)}).`,`答案及題解會在截止日期（${fmtD(s.asg.due)}）後顯示。`)}</p><button class="btn" id="hm">${L2("Back to home","返回主頁")}</button></section>`;$("hm").onclick=home;scrollTo(0,0)}
+
+/* ---------- teacher ---------- */
+let TV={tab:"asg",cls:""},F=null;
+async function teacher(re){
+  if(!ME||!ME.teacher){home();return}view="teacher";S=null;clearInterval(timerId);bar();
+  if(!TD||re){$("main").innerHTML=`<section class="card ph">${L2("Loading class records…","正在載入班別紀錄…")}</section>`;try{TD=await call({action:"tload"});Object.entries(TD.ans).forEach(([k,v])=>AN.set(k,v))}catch(e){$("main").innerHTML=`<section class="card"><p>${esc(e.message)}</p></section>`;return}}
+  const tabs=[["asg",L2("Assignments","功課")],["new",F&&F.id?L2("Edit assignment","編輯功課"):L2("New assignment","新增功課")],["stu",L2("Students","學生")],["help",L2("Help requests","求助")+(TD.help.filter(h=>!h.done).length?` (${TD.help.filter(h=>!h.done).length})`:"")]];
+  $("main").innerHTML=`<div class="chips" style="margin-top:18px">${tabs.map(([k,l])=>chip(TV.tab===k,l,`data-tab="${k}"`)).join("")}<button class="btn ghost small" id="rf">${L2("Refresh","重新整理")}</button></div><div id="tb"></div>`;
+  $("main").querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{TV.tab=b.dataset.tab;TV.a=null;if(TV.tab==="new"&&!F)F=blank();teacher()});$("rf").onclick=()=>teacher(true);
+  ({asg:tAsg,new:tNew,stu:tStu,help:tHelp})[TV.tab]()}
+const classes=()=>[...new Set(TD.roster.map(r=>r.cls))].sort();
+const members=a=>TD.roster.filter(r=>a.classes.includes(r.cls));
+const subsOf=(a,e)=>TD.subs.filter(s=>s.aid===a.id&&(!e||s.email===e));
+function stat(a,r){const s=r.email?subsOf(a,r.email):[];if(!s.length)return{k:new Date(a.due)<now()?"miss":"wait",s};return{k:s[0].late?"late":"done",s,best:Math.max(...s.map(x=>x.correct))}}
+function asgLink(a){return location.origin==="null"||window.DEMO?"https://steventamkh.github.io/chapterpractice/#a-"+a.id:location.origin+location.pathname+"#a-"+a.id}
+function copy(t){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>tell(L2("Link copied. Paste it into Google Classroom.","已複製連結，可貼到 Google Classroom。")),()=>tell(t))}
+function tAsg(){
+  if(TV.a){tTrack(TD.assignments.find(a=>a.id===TV.a));return}
+  const A=[...TD.assignments].sort((a,b)=>new Date(b.due)-new Date(a.due));
+  $("tb").innerHTML=`<section class="card"><h2>${L2("Assignments","功課")}</h2>${A.length?`<div class="scroll"><table><thead><tr><th>${L2("Title","標題")}</th><th>${L2("Classes","班別")}</th><th>${L2("Due","截止")}</th><th>${L2("Submitted","已提交")}</th><th>${L2("Average","平均")}</th><th></th></tr></thead><tbody>${A.map(a=>{const m=members(a),d=m.map(r=>stat(a,r)).filter(x=>x.s.length),av=d.length?pct(d.reduce((t,x)=>t+x.best,0),d.length*a.qs.length)+"%":"—",late=d.filter(x=>x.k==="late").length,up=a.open&&new Date(a.open)>now();
+    return`<tr><td><b>${esc(a.title)}</b><div class="hint" style="margin:0">${a.qs.length} ${L2("questions","題")}</div></td><td>${esc(a.classes.join(", "))}</td><td style="white-space:nowrap">${fmtD(a.due)}<br><span class="tag ${up?"n":new Date(a.due)<now()?"n":"g"}">${up?L2("Not open yet","未開放"):new Date(a.due)<now()?L2("Closed","已截止"):dueIn(a.due)}</span></td><td><b>${d.length}/${m.length}</b>${late?`<div class="hint" style="margin:0">${late} ${L2("late","遲交")}</div>`:""}</td><td>${av}</td><td><div class="flex" style="flex-wrap:nowrap"><button class="btn small" data-v="${esc(a.id)}">${L2("View","查看")}</button><button class="btn ghost small" data-l="${esc(a.id)}">${L2("Copy link","複製連結")}</button><button class="btn ghost small" data-e="${esc(a.id)}">${L2("Edit","編輯")}</button></div></td></tr>`}).join("")}</tbody></table></div>`:`<p>${L2("No assignments yet. Open “New assignment” to set the first one.","暫未有功課。請按「新增功課」開始。")}</p>`}</section>`;
+  const g=(s,f)=>$("tb").querySelectorAll(`[data-${s}]`).forEach(b=>b.onclick=()=>f(TD.assignments.find(a=>a.id===b.dataset[s])));
+  g("v",a=>{TV.a=a.id;teacher();scrollTo(0,0)});g("l",a=>copy(asgLink(a)));g("e",a=>{F={...a,qs:[...a.qs],classes:[...a.classes],open:loc(a.open),due:loc(a.due),books:[...new Set(a.qs.map(i=>QM.get(i)?.b).filter(Boolean))],ch:null};TV.tab="new";teacher();scrollTo(0,0)})}
+const loc=t=>{if(!t)return"";const d=new Date(t);d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,16)};
+function items(a){const L=new Map();subsOf(a).forEach(s=>L.set(s.email,L.has(s.email)?L.get(s.email):s));const first=[...L.values()];return a.qs.map(i=>{const v=first.map(s=>s.ans[i]).filter(x=>x!==undefined),c={};v.forEach(x=>{if(x!==AN.get(i))c[x||"—"]=(c[x||"—"]||0)+1});const top=Object.entries(c).sort((x,y)=>y[1]-x[1])[0];return{i,n:v.length,ok:v.filter(x=>x===AN.get(i)).length,top}})}
+function tTrack(a){
+  const R=members(a).map(r=>({r,...stat(a,r)})),cnt=k=>R.filter(x=>x.k===k).length,d=R.filter(x=>x.s.length),lab={done:["g",L2("On time","準時")],late:["w",L2("Late","遲交")],wait:["n",L2("Not yet","未交")],miss:["b",L2("Missing","欠交")]};
+  const I=items(a).sort((x,y)=>pct(x.ok,x.n)-pct(y.ok,y.n)||0);
+  $("tb").innerHTML=`<section class="card"><div class="flex sp"><h2 style="margin:0;font-size:1.25rem">${esc(a.title)}</h2><div class="flex"><button class="btn ghost small" id="bk">${L2("← All assignments","← 所有功課")}</button><button class="btn ghost small" id="cp">${L2("Copy link","複製連結")}</button><button class="btn ghost small" id="cs">${window.DEMO?L2("Copy table","複製表格"):L2("Download CSV","下載 CSV")}</button><button class="btn ghost small red" id="dl">${L2("Remove","移除")}</button></div></div>
+    <p class="hint" style="margin:4px 0 14px">${esc(a.classes.join(", "))} · ${L2("Due","截止")} ${fmtD(a.due)} · ${a.qs.length} ${L2("questions","題")} · ${L2(`${a.tries} attempt(s)`,`可做 ${a.tries} 次`)} · ${a.late?L2("late work accepted","接受遲交"):L2("no late work","不接受遲交")} · ${a.show==="due"?L2("answers after due date","截止後顯示答案"):L2("answers when finished","完成後顯示答案")}</p>
+    <div class="stat4"><div><b>${d.length}/${R.length}</b>${L2("submitted","已提交")}</div><div><b>${d.length?pct(d.reduce((t,x)=>t+x.best,0),d.length*a.qs.length)+"%":"—"}</b>${L2("average (best attempt)","平均（最佳一次）")}</div><div><b>${cnt("late")}</b>${L2("late","遲交")}</div><div><b>${cnt("wait")+cnt("miss")}</b>${L2("not submitted","未提交")}</div></div>
+    <div class="scroll" style="margin-top:14px"><table><thead><tr><th>${L2("Class","班別")}</th><th>${L2("No","學號")}</th><th>${L2("Name","姓名")}</th><th>${L2("Status","狀態")}</th><th>${L2("Score","分數")}</th><th>${L2("Attempts","次數")}</th><th>${L2("Time used","用時")}</th><th>${L2("Submitted","提交時間")}</th></tr></thead><tbody>${R.map(x=>`<tr><td>${esc(x.r.cls)}</td><td>${esc(x.r.no)}</td><td>${esc(x.r.name)}</td><td><span class="tag ${lab[x.k][0]}">${lab[x.k][1]}</span>${x.r.email?"":`<span class="hint">${L2("no account linked","未連結帳戶")}</span>`}</td><td>${x.s.length?`<b style="color:${mcol(pct(x.best,a.qs.length))}">${x.best}/${a.qs.length}</b>`:"—"}</td><td>${x.s.length||"—"}</td><td>${x.s.length?fmtT(x.s[x.s.length-1].sec):"—"}</td><td>${x.s.length?fmtD(x.s[0].t):"—"}</td></tr>`).join("")}</tbody></table></div></section>
+    <section class="card"><h2>${L2("Go over in class: hardest first","課堂檢討：由最難開始")}</h2><p class="hint" style="margin:0">${L2("Based on each student's first attempt.","根據每位學生的第一次作答。")}</p>${d.length?I.map(x=>`<div class="rev"><div class="flex sp"><b>${esc(qName(QM.get(x.i)))}</b><span><b style="color:${mcol(pct(x.ok,x.n))}">${pct(x.ok,x.n)}%</b> ${L2("correct","答對")}${x.top?` · ${L2("common wrong answer","常見錯誤答案")} <b>${esc(x.top[0])}</b> (${x.top[1]})`:""} <button class="btn ghost small" data-z="${x.i}">${L2("Show question","顯示題目")}</button></span></div></div>`).join(""):`<p>${L2("No submissions yet.","暫未有提交。")}</p>`}</section>`;
+  $("bk").onclick=()=>{TV.a=null;teacher()};$("cp").onclick=()=>copy(asgLink(a));$("tb").querySelectorAll("[data-z]").forEach(b=>b.onclick=()=>zoom(b.dataset.z));
+  $("cs").onclick=()=>csv(a.title,[["Class","No","Name","Status","Score","Out of","Attempts","Submitted"],...R.map(x=>[x.r.cls,x.r.no,x.r.name,x.k==="done"?"On time":x.k==="late"?"Late":x.k==="wait"?"Not yet":"Missing",x.best??"",a.qs.length,x.s.length,x.s.length?new Date(x.s[0].t).toLocaleString("en-GB"):""])]);
+  $("dl").onclick=async()=>{if(await ask(L2("Remove this assignment? Students will no longer see it. Submitted work stays in the Google Sheet.","移除這份功課？學生將不會再看到它；已提交的紀錄仍會保留在 Google 試算表。"),L2("Remove","移除")))try{await call({action:"tdelete",id:a.id});TV.a=null;teacher(true)}catch(e){tell(e.message)}}}
+function csv(n,rows){const t=rows.map(r=>r.map(c=>{c=String(c??"");if(/^[=+\-@]/.test(c))c="'"+c;return/[",\n]/.test(c)?`"${c.replace(/"/g,'""')}"`:c}).join(",")).join("\n");if(window.DEMO){copy2(rows.map(r=>r.join("\t")).join("\n"));return}const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+t],{type:"text/csv"}));a.download=n.replace(/[^\p{L}\p{N} ._-]/gu,"")+".csv";a.click()}
+const copy2=t=>navigator.clipboard.writeText(t).then(()=>tell(L2("Table copied. Paste it into a spreadsheet.","已複製表格，可貼到試算表。")),()=>tell(L2("Could not copy.","未能複製。")));
+async function zoom(id){try{await getKeys([id])}catch(e){}const m=modal(`<div class="flex sp"><b>${esc(qName(QM.get(id)))}</b><button class="btn ghost small" id="zx">${L2("Close","關閉")}</button></div>${qImg(id)}<details><summary style="cursor:pointer;color:var(--accent);font-weight:600">${L2("Show answer and solution","顯示答案及題解")}</summary><p>${L2("Answer","答案")}: <b>${AN.get(id)||""}</b></p>${solBox(id)}</details>`,"lg");images(m);m.addEventListener("cancel",closeM);$("zx").onclick=closeM}
+
+function blank(){const d=new Date(now()+7*864e5);d.setHours(23,59,0,0);const c=TD?classes():[];return{title:"",classes:c.length===1?c:[],open:"",due:loc(d),qs:[],tries:1,late:false,show:"done",shuffle:true,note:"",books:["1"],ch:null}}
+function tNew(){
+  if(!F)F=blank();const books=Object.keys(BOOKS).sort(bs).filter(b=>Q.some(q=>q.b===b)),b=F.books[0]&&books.includes(F.books[0])?F.books[0]:books[0],chs=chaptersOf(b);if(!F.ch||!chs.includes(F.ch))F.ch=chs[0];
+  const locked=F.id&&TD.subs.some(s=>s.aid===F.id),list=Q.filter(q=>ckey(q)===F.ch).sort((a,b)=>(a.l==="F"?0:1)-(b.l==="F"?0:1)),usedQ=new Set(TD.assignments.filter(a=>a.id!==F.id&&a.classes.some(c=>F.classes.includes(c))).flatMap(a=>a.qs)),cl=classes();
+  $("tb").innerHTML=`<section class="card"><h2>${F.id?L2("Edit assignment","編輯功課"):L2("New assignment","新增功課")}</h2><div class="form">
+      <label><span>${L2("Title","標題")}</span><input type="text" id="fT" maxlength="80" value="${esc(F.title)}" placeholder="${L2("e.g. Ch 2 Heat transfer","例如：第 2 課 傳熱")}"></label>
+      <label><span>${L2("Opens (optional)","開放時間（可不填）")}</span><input type="datetime-local" id="fO" value="${F.open}"></label><label><span>${L2("Due","截止時間")}</span><input type="datetime-local" id="fD" value="${F.due}"></label>
+      <label><span>${L2("Attempts allowed","可做次數")}</span><select id="fR">${[1,2,3,4,5].map(n=>`<option ${n===F.tries?"selected":""}>${n}</option>`).join("")}</select></label>
+      <label><span>${L2("After the due date","截止之後")}</span><select id="fL"><option value="0">${L2("Closed: no late work","關閉：不接受遲交")}</option><option value="1" ${F.late?"selected":""}>${L2("Accept late work (marked late)","接受遲交（會標明）")}</option></select></label>
+      <label><span>${L2("Show answers and solutions","顯示答案及題解")}</span><select id="fS"><option value="done">${L2("When the student has finished","學生完成後")}</option><option value="due" ${F.show==="due"?"selected":""}>${L2("After the due date","截止日期後")}</option></select></label></div>
+      <div class="row" style="margin-top:14px"><p class="lab">${L2("Classes","班別")}</p>${cl.length?`<div class="chips">${cl.map(c=>chip(F.classes.includes(c),esc(c),`data-c="${esc(c)}"`)).join("")}</div>`:`<p class="hint">${L2("The Roster tab in your Google Sheet is empty. Paste your class list there first.","Google 試算表的 Roster 分頁沒有資料，請先貼上班別名單。")}</p>`}</div>
+      <label><span class="lab" style="display:block">${L2("Note to students (optional)","給學生的備註（可不填）")}</span><input type="text" id="fN" maxlength="200" value="${esc(F.note)}"></label>
+      <p style="margin:12px 0 0"><label><input type="checkbox" id="fH" ${F.shuffle?"checked":""}> ${L2("Give each student the questions in a different order","每位學生的題目次序不同")}</label></p></section>
+    <section class="card"><div class="flex sp"><h2 style="margin:0">${L2("Questions","題目")} <span class="tag">${L2(`${F.qs.length} chosen`,`已選 ${F.qs.length} 題`)}</span></h2><div class="flex">${F.qs.length&&!locked?`<button class="btn ghost small" id="cq">${L2("Clear all","全部清除")}</button>`:""}<button class="btn small" id="sv">${F.id?L2("Save changes","儲存更改"):L2("Set assignment","發佈功課")}</button></div></div><p id="er" class="fb no hidden" role="alert"></p>
+      ${locked?`<p class="fb i">${L2("Students have already submitted work, so the questions can't be changed. You can still change the due date and rules.","已有學生提交，因此不能更改題目，但仍可更改截止時間及規則。")}</p>`:`
+      <div class="row" style="margin-top:14px"><div class="chips">${books.map(x=>chip(x===b,`${L2("Book","第")} ${x}${L2("","冊")}`,`data-b="${x}"`)).join("")}</div></div>
+      <div class="chl">${chs.map(k=>{const c=k.split(":")[1],n=F.qs.filter(i=>ckey(QM.get(i))===k).length;return`<button class="ch" aria-pressed="${k===F.ch}" data-k="${k}"><span class="no">${c[0]==="R"?L2("Rev","複習"):c}</span><span class="tx">${esc(chName(k))}<small>${Q.filter(q=>ckey(q)===k).length} ${L2("questions","題")}${n?` · <b style="color:var(--accent)">${L2(`${n} chosen`,`已選 ${n}`)}</b>`:""}</small></span></button>`}).join("")}</div>
+      <div class="flex" style="margin-top:14px"><button class="btn ghost small" data-add="F">${L2("Add all Foundation","加入全部基礎題")}</button><button class="btn ghost small" data-add="A">${L2("Add all Advanced","加入全部進階題")}</button><button class="btn ghost small" data-add="3">${L2("Add 3 at random","隨機加入 3 題")}</button></div>
+      <div class="pick">${list.map(q=>{const on=F.qs.includes(q.id);return`<div class="pk ${on?"on":""}"><button class="hd" data-q1="${q.id}" aria-pressed="${on}"><span>${lvl(q)} ${qNo(q)}${q.x?` · ${L2("Ext","延伸")}`:""}</span><span>${on?L2("✓ Chosen","✓ 已選"):L2("+ Add","+ 加入")}</span></button><button class="im" data-z="${q.id}" aria-label="${L2("Enlarge","放大")} ${esc(qName(q))}"><img data-q="${q.id}" data-f="1" alt="${esc(qName(q))}"></button>${usedQ.has(q.id)?`<span class="hint" style="margin:0;padding:4px 10px">${L2("Already set for this class","已曾指派給此班")}</span>`:""}</div>`}).join("")}</div>`}</section>`;
+  const T=$("tb"),grab=()=>{F.title=$("fT").value;F.open=$("fO").value;F.due=$("fD").value;F.tries=+$("fR").value;F.late=$("fL").value==="1";F.show=$("fS").value;F.note=$("fN").value;F.shuffle=$("fH").checked},re=()=>{const y=scrollY;tNew();scrollTo(0,y)};
+  const on=(s,f)=>T.querySelectorAll(s).forEach(x=>x.onclick=()=>{grab();f(x.dataset);re()}),tg=(a,v)=>a.includes(v)?a.filter(x=>x!==v):[...a,v];
+  T.querySelectorAll("#fT,#fO,#fD,#fR,#fL,#fS,#fN,#fH").forEach(x=>x.onchange=grab);
+  on("[data-c]",d=>{F.classes=tg(F.classes,d.c)});on("[data-b]",d=>{F.books=[d.b];F.ch=null});on("[data-k]",d=>{F.ch=d.k});on("[data-q1]",d=>{F.qs=tg(F.qs,d.q1)});on("#cq",()=>{F.qs=[]});
+  on("[data-add]",d=>{const free=list.filter(q=>!F.qs.includes(q.id));(d.add==="3"?shuffle(free).slice(0,3):free.filter(q=>q.l===d.add)).forEach(q=>F.qs.push(q.id))});
+  T.querySelectorAll("[data-z]").forEach(x=>x.onclick=()=>zoom(x.dataset.z));images(T);
+  $("sv").onclick=async()=>{grab();const er=m=>{$("er").textContent=m;$("er").classList.remove("hidden");$("er").scrollIntoView({block:"center"})};
+    if(!F.title.trim())return er(L2("Please give the assignment a title.","請輸入標題。"));if(!F.classes.length)return er(L2("Please choose at least one class.","請選擇最少一班。"));if(!F.due)return er(L2("Please set a due date.","請設定截止時間。"));if(!F.id&&new Date(F.due)<now())return er(L2("The due date is in the past.","截止時間已過。"));if(F.open&&new Date(F.open)>=new Date(F.due))return er(L2("The due date must be after the opening time.","截止時間必須在開放時間之後。"));if(!F.qs.length)return er(L2("Please choose some questions.","請選擇題目。"));
+    $("sv").disabled=true;try{const d=await call({action:"tsave",a:{...F,open:F.open?new Date(F.open).toISOString():"",due:new Date(F.due).toISOString()}});F=null;TV={tab:"asg",a:null};await teacher(true);const a=TD.assignments.find(x=>x.id===d.id);if(await ask(L2("Assignment saved. Copy its link for Google Classroom?","功課已儲存。要複製連結貼到 Google Classroom 嗎？"),L2("Copy link","複製連結"),L2("Not now","暫時不用")))copy(asgLink(a))}catch(e){$("sv").disabled=false;er(e.message)}}}
+
+function tStu(){
+  const cl=classes(),act=TD.assignments.filter(a=>!a.open||new Date(a.open)<=now()),known=new Set(TD.roster.map(r=>r.email).filter(Boolean)),un=[...new Map([...TD.attempts.map(a=>[a[1],a[2]]),...TD.subs.map(s=>[s.email,s.name])]).entries()].filter(([e])=>!known.has(e)&&e!==user.email);
+  const R=TD.roster.filter(r=>!TV.cls||r.cls===TV.cls).map(r=>{const at=TD.attempts.filter(a=>r.email&&a[1]===r.email),n=at.reduce((t,a)=>t+a[3],0),w=at.reduce((t,a)=>t+a[4].split(" ").filter(Boolean).length,0),mine=act.filter(a=>a.classes.includes(r.cls)),dn=mine.filter(a=>r.email&&subsOf(a,r.email).length),ch={};
+    at.forEach(a=>{const W=new Set(a[4].split(" "));a[5].split(" ").filter(i=>QM.has(i)).forEach(i=>{const c=ch[ckey(QM.get(i))]=ch[ckey(QM.get(i))]||[0,0];c[1]++;if(!W.has(i))c[0]++})});const wk=Object.entries(ch).filter(([,c])=>c[1]>=3).sort((x,y)=>x[1][0]/x[1][1]-y[1][0]/y[1][1])[0];
+    return{r,n,ok:n-w,sets:at.length,last:at.map(a=>a[0]).sort().pop(),dn:dn.length,mine:mine.length,wk}});
+  $("tb").innerHTML=`${un.length?`<section class="card"><h2>${L2("Accounts not on the class list","未在名單上的帳戶")}</h2><p class="hint" style="margin:0 0 10px">${L2("Choose the student once. They can then see their assignments.","選擇對應的學生一次，該學生便可看到功課。")}</p>${un.map(([e,n],i)=>`<div class="flex" style="margin-bottom:8px"><span style="flex:1 1 220px"><b>${esc(n)}</b><br><span class="hint">${esc(e)}</span></span><select style="flex:1 1 220px;width:auto" id="lk${i}"><option value="">${L2("Choose student…","選擇學生…")}</option>${TD.roster.map((r,k)=>r.email?"":`<option value="${k}">${esc(r.cls+" "+r.no+" "+r.name)}</option>`).join("")}</select><button class="btn small" data-lk="${i}">${L2("Link","連結")}</button></div>`).join("")}</section>`:""}
+  <section class="card"><div class="flex sp"><h2 style="margin:0">${L2("Students","學生")}</h2><div class="chips">${chip(!TV.cls,L2("All","全部"),'data-f=""')}${cl.map(c=>chip(TV.cls===c,esc(c),`data-f="${esc(c)}"`)).join("")}</div></div><div class="scroll" style="margin-top:10px"><table><thead><tr><th>${L2("Class","班別")}</th><th>${L2("No","學號")}</th><th>${L2("Name","姓名")}</th><th>${L2("Assignments done","已交功課")}</th><th>${L2("Practice questions","練習題數")}</th><th>${L2("Correct","答對")}</th><th>${L2("Weakest chapter","最弱課題")}</th><th>${L2("Last practice","上次練習")}</th></tr></thead><tbody>${R.map(x=>`<tr><td>${esc(x.r.cls)}</td><td>${esc(x.r.no)}</td><td>${esc(x.r.name)}</td><td><b style="color:${x.dn<x.mine?"var(--bad)":"var(--good)"}">${x.dn}/${x.mine}</b></td><td>${x.n||"—"}</td><td>${x.n?`<b style="color:${mcol(pct(x.ok,x.n))}">${pct(x.ok,x.n)}%</b>`:"—"}</td><td>${x.wk?`${esc(chLong(x.wk[0]))} (${pct(...x.wk[1])}%)`:"—"}</td><td style="white-space:nowrap">${x.last?fmtD(x.last):"—"}</td></tr>`).join("")||`<tr><td colspan="8">${L2("The Roster tab is empty.","Roster 分頁沒有資料。")}</td></tr>`}</tbody></table></div></section>`;
+  $("tb").querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{TV.cls=b.dataset.f;tStu()});
+  $("tb").querySelectorAll("[data-lk]").forEach(b=>b.onclick=async()=>{const i=+b.dataset.lk,v=$("lk"+i).value;if(v==="")return;const r=TD.roster[+v];b.disabled=true;try{await call({action:"tlink",email:un[i][0],cls:r.cls,no:r.no});teacher(true)}catch(e){b.disabled=false;tell(e.message)}})}
+function tHelp(){const H=[...TD.help].sort((a,b)=>a.done-b.done||new Date(b.t)-new Date(a.t));
+  $("tb").innerHTML=`<section class="card"><h2>${L2("Help requests","學生求助")}</h2>${H.length?H.map(h=>`<div class="rev" style="${h.done?"color:var(--muted)":""}"><div class="flex sp"><span><b>${esc(h.cls)} ${esc(h.name)}</b> · ${QM.has(h.id)?esc(qName(QM.get(h.id))):esc(h.id)} <span class="hint">${fmtD(h.t)}</span></span><span class="flex"><button class="btn ghost small" data-z="${esc(h.id)}">${L2("Show question","顯示題目")}</button>${h.done?`<span class="tag g">${L2("Done","已處理")}</span>`:`<button class="btn small" data-h="${h.row}">${L2("Mark done","標示已處理")}</button>`}</span></div><p style="margin:6px 0 0">${esc(h.msg)||"—"}</p></div>`).join(""):`<p>${L2("No requests.","暫未有求助。")}</p>`}</section>`;
+  $("tb").querySelectorAll("[data-z]").forEach(b=>b.onclick=()=>QM.has(b.dataset.z)&&zoom(b.dataset.z));$("tb").querySelectorAll("[data-h]").forEach(b=>b.onclick=async()=>{b.disabled=true;try{await call({action:"thelp",row:+b.dataset.h});teacher(true)}catch(e){b.disabled=false;tell(e.message)}})}
+
+/* ---------- sign-in and start ---------- */
+async function reload(){const d=await call({action:"load"});ME=d;user=d.user;clockOff=d.now-Date.now()}
+function gate(err){view="gate";ME=null;bar();$("main").innerHTML=`<section class="card gate"><h2 style="font-size:1.3rem">${L2("Sign in to start","請先登入")}</h2><p>${L2("Use your school Google account (@fss.edu.hk). Your results and assignments are saved to your account.","請使用學校 Google 帳戶（@fss.edu.hk）登入。你的成績和功課會儲存在帳戶中。")}</p><div id="gsi" style="display:flex;justify-content:center;min-height:44px"></div>${err?`<p style="color:var(--bad);font-weight:600;margin-top:14px">${esc(err)}</p>`:""}</section>`;
+  if(window.google&&google.accounts)google.accounts.id.renderButton($("gsi"),{type:"standard",size:"large",shape:"pill",text:"signin_with",locale:lang==="C"?"zh-HK":"en"})}
+function jwt(t){try{const b=t.split(".")[1].replace(/-/g,"+").replace(/_/g,"/");return JSON.parse(decodeURIComponent([...atob(b)].map(c=>"%"+c.charCodeAt(0).toString(16).padStart(2,"0")).join("")))}catch(e){return{}}}
+async function enter(){$("main").innerHTML=`<section class="card ph">${L2("Loading…","載入中…")}</section>`;try{await reload()}catch(e){gate(e.message);return}if(store.get(uk("pend"),[]).length)save();route()}
+function route(){const h=location.hash;if(h==="#teacher"&&ME.teacher){teacher();return}home();const m=h.match(/^#a-(\w+)$/);if(m){const a=ME.assignments.find(x=>x.id===m[1]);history.replaceState(null,"",location.pathname);if(a&&(a.canTry||a.reveal))openAsg(a.id)}}
+async function onCred(r){const p=jwt(r.credential);if(String(p.hd||"").toLowerCase()!==ACC.dom){gate(L2("Please sign in with your school account (@fss.edu.hk).","請使用學校帳戶（@fss.edu.hk）登入。"));return}tok=r.credential;tokExp=(p.exp||0)*1000;store.set("acct",1);if(ME&&user.email===String(p.email).toLowerCase()){save();return}enter()}
+function signOut(){clearInterval(timerId);S=TD=F=null;tok=null;AK.clear();cache.clear();store.set("acct",0);try{google.accounts.id.disableAutoSelect()}catch(e){}gate()}
+function gsiInit(){if(gsiInit.d||!window.google||!google.accounts||!Q.length)return;gsiInit.d=1;google.accounts.id.initialize({client_id:ACC.cid,callback:onCred,auto_select:true,hd:ACC.dom});if(!ME)gate();if(store.get("acct",0))google.accounts.id.prompt()}
+function setLang(l){lang=l;store.set("lang",l);if(!ME){gate();return}if(view==="teacher")teacher();else if(view==="quiz")bar(),quiz();else if(view==="results"&&S&&S.redraw){const r=S.redraw;Promise.all([]).then(r)}else home()}
+$("lgE").onclick=()=>setLang("E");$("lgC").onclick=()=>setLang("C");$("teachBtn").onclick=()=>teacher();
+$("homeBtn").onclick=async()=>{if(view==="quiz"&&S){if(S.asg)keep();else if(!await ask(L2("Quit this set? Your answers will be lost.","確定離開？你的答案不會儲存。"),L2("Quit","離開")))return}home()};
+window.addEventListener("hashchange",()=>{if(ME&&view!=="quiz")route()});
+lang=store.get("lang","E");
+function setQ(d){Q=d;QM=new Map(d.map(q=>[q.id,q]))}
+function demoBar(){$("demoBar").innerHTML=`<div class="demo"><span>${L2("Prototype preview · Book 1 · invented students. View as:","原型預覽 · 第 1 冊 · 學生姓名為虛構。身分：")}</span><button class="${demoWho==="t"?"on":""}" id="dT">${L2("Teacher","教師")}</button><button class="${demoWho==="s"?"on":""}" id="dS">${L2("Student","學生")}</button></div>`;$("dT").onclick=()=>demoGo("t");$("dS").onclick=()=>demoGo("s")}
+async function demoGo(w){demoWho=w;demoBar();clearInterval(timerId);S=TD=F=null;TV={tab:"asg",cls:""};AK.clear();ME=null;try{await saving}catch(e){}await reload();w==="t"?teacher():home()}
+if(window.DEMO){setQ(DEMO.Q);demoGo("t")}
+else{bar();gate();fetch("questions.json").then(r=>r.json()).then(d=>{setQ(d);gsiInit()}).catch(()=>gate(L2("Could not load the question list. Please reload.","未能載入題目，請重新載入。")))}
+</script>
+<script src="https://accounts.google.com/gsi/client" async defer onload="gsiInit()"></script>
+</body>
+</html>
